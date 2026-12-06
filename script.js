@@ -1,48 +1,29 @@
-const projects = {
-  northline: {
-    title: 'Northline',
-    image: 'assets/northline.jpg',
-    alt: 'Горное шале среди заснеженных вершин',
-    task: 'Представить сервис горных путешествий и помочь посетителю выбрать маршрут по сезону и уровню подготовки.',
-    solution: 'Холодные фотографии передают масштаб гор. Карточка каждого маршрута объединяет длительность, сложность и высоту, чтобы варианты было проще сравнить.',
-  },
-  mono: {
-    title: 'Mono Audio',
-    image: 'assets/mono.jpg',
-    alt: 'Графитовые наушники в фиолетовой подсветке',
-    task: 'Представить новую модель беспроводных наушников и последовательно раскрыть её особенности.',
-    solution: 'На первом экране — крупный план наушников. Далее лендинг ведёт от материалов и посадки к управлению и характеристикам.',
-  },
-};
-
 const dialog = document.querySelector('#case-dialog');
-const caseImage = document.querySelector('#case-image');
+document.querySelector('#open-case').addEventListener('click', () => dialog.showModal());
 
-document.querySelectorAll('[data-case]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const project = projects[button.dataset.case];
-    caseImage.src = project.image;
-    caseImage.alt = project.alt;
-    document.querySelector('#case-title').textContent = project.title;
-    document.querySelector('#case-task').textContent = project.task;
-    document.querySelector('#case-solution').textContent = project.solution;
-    dialog.showModal();
-  });
-});
+const isLocalPreview = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+document.querySelector('#case-preview').hidden = !isLocalPreview;
 
 dialog.addEventListener('click', (event) => {
   if (event.target === dialog) dialog.close();
 });
 
 const brief = document.querySelector('#brief');
-const projectType = document.querySelector('#kind');
 const idea = document.querySelector('#idea');
 const result = document.querySelector('#brief-result');
 const briefText = document.querySelector('#brief-text');
 const copyStatus = document.querySelector('#copy-status');
+const telegramBrief = document.querySelector('#telegram-brief');
+const telegramHint = document.querySelector('#telegram-hint');
+const telegramUsername = brief.dataset.telegramUsername.trim().replace(/^@/, '');
+const hasTelegramRecipient = /^[a-zA-Z0-9_]{5,32}$/.test(telegramUsername);
 
 brief.hidden = false;
 idea.addEventListener('input', () => idea.setCustomValidity(''));
+
+brief.addEventListener('input', (event) => {
+  if (event.target.name) result.hidden = true;
+});
 
 brief.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -53,7 +34,35 @@ brief.addEventListener('submit', (event) => {
     return;
   }
 
-  briefText.value = `Здравствуйте! Хочу обсудить проект.\n\nТип проекта: ${projectType.value}\nЗадача: ${description}`;
+  const fields = new FormData(brief);
+  const budget = fields.get('budget').trim();
+  const timeline = fields.get('timeline').trim();
+  const lines = [
+    'Здравствуйте! Хочу обсудить проект.',
+    '',
+    `Тип проекта: ${fields.get('kind')}`,
+    `Задача: ${description}`,
+  ];
+  if (budget) lines.push(`Бюджет: ${budget}`);
+  if (timeline) lines.push(`Желаемые сроки: ${timeline}`);
+  lines.push('', `Имя: ${fields.get('customerName').trim()}`, `Контакт для ответа: ${fields.get('customerContact').trim()}`);
+  briefText.value = lines.join('\n');
+
+  const telegramUrl = new URL(hasTelegramRecipient ? `https://t.me/${telegramUsername}` : 'https://t.me/share/url');
+  if (!hasTelegramRecipient) {
+    const pageUrl = new URL(location.href);
+    pageUrl.hash = '';
+    pageUrl.search = '';
+    const isPublicPage = /^https?:$/.test(location.protocol) && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    telegramUrl.searchParams.set('url', isPublicPage ? pageUrl.href : 'https://telegram.org/');
+  }
+  telegramUrl.searchParams.set('text', briefText.value);
+  telegramUrl.search = telegramUrl.search.replaceAll('+', '%20');
+  telegramBrief.href = telegramUrl.href;
+  telegramHint.textContent = hasTelegramRecipient
+    ? 'Telegram откроет чат с черновиком. Проверьте текст и отправьте его.'
+    : 'В Telegram выберите чат, проверьте текст и отправьте заявку.';
+
   copyStatus.textContent = '';
   result.hidden = false;
   briefText.focus();

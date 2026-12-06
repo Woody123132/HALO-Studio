@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a13">
   <title>HALO Studio — веб-дизайн и разработка</title>
-  <meta name="description" content="HALO Studio — портфолио веб-дизайна и разработки. Два концепта для вымышленных брендов, от визуальной идеи до интерактивного сайта.">
+  <meta name="description" content="HALO Studio — портфолио веб-дизайна и разработки. «СЛОЙ» — сайт гончарной студии с расписанием, онлайн-записью и кабинетом администратора.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="HALO Studio — веб-дизайн и разработка">
-  <meta property="og:description" content="Дизайн с характером. Концепты цифровых витрин для брендов и продуктов.">
+  <meta property="og:description" content="«СЛОЙ» — сайт гончарной студии с онлайн-записью. Кейс веб-дизайна и разработки HALO Studio.">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@
           <h1 id="hero-title">Сайты<br>с <em>характером</em><span class="period">.</span></h1>
           <p class="hero-text">Дизайн и разработка для брендов, которым тесно в шаблонах.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#work">Смотреть работы</a>
+            <a class="button button-primary" href="#work">Смотреть проект</a>
             <a class="button button-ghost" href="#approach">Наш подход</a>
           </div>
         </div>
@@ -50,29 +50,19 @@
 
     <section class="section shell work" id="work" aria-labelledby="work-title">
       <div class="section-heading">
-        <div><p class="eyebrow"><span class="dash" aria-hidden="true"></span> Портфолио</p><h2 id="work-title">Избранные работы<span class="period">.</span></h2></div>
-        <p>Два концепта для вымышленных брендов.</p>
+        <div><p class="eyebrow"><span class="dash" aria-hidden="true"></span> Портфолио</p><h2 id="work-title">Избранный проект<span class="period">.</span></h2></div>
       </div>
-      <div class="work-grid">
-        <article class="card">
-          <button class="card-trigger" type="button" data-case="northline" aria-haspopup="dialog">
-            <span class="card-art card-art-north">
-              <img src="assets/northline.jpg" alt="" loading="lazy" width="887" height="887">
-              <span class="art-word art-word-north" aria-hidden="true">NORTHLINE<i>.</i></span>
-            </span>
-            <span class="card-meta"><span><strong>Northline</strong><small>Путешествия · Веб-дизайн</small></span><span class="card-icon" aria-hidden="true">+</span></span>
-          </button>
-        </article>
-        <article class="card">
-          <button class="card-trigger" type="button" data-case="mono" aria-haspopup="dialog">
-            <span class="card-art card-art-mono">
-              <img src="assets/mono.jpg" alt="" loading="lazy" width="887" height="887">
-              <span class="art-word art-word-mono" aria-hidden="true">m<span>o</span>no</span>
-            </span>
-            <span class="card-meta"><span><strong>Mono Audio</strong><small>Технологии · Продуктовый лендинг</small></span><span class="card-icon" aria-hidden="true">+</span></span>
-          </button>
-        </article>
-      </div>
+      <article class="card">
+        <div class="card-art">
+          <img src="assets/sloy.jpg" alt="Мастер формует чашу из глины на гончарном круге" loading="lazy" width="1536" height="1024">
+        </div>
+        <div class="card-meta">
+          <p class="eyebrow">Дизайн и разработка</p>
+          <h3>СЛОЙ</h3>
+          <p>Сайт гончарной студии с расписанием мастер-классов, онлайн-бронированием и кабинетом администратора.</p>
+          <button class="button button-ghost" id="open-case" type="button" aria-haspopup="dialog" aria-controls="case-dialog">Подробнее о проекте</button>
+        </div>
+      </article>
     </section>
 
     <section class="approach" id="approach" aria-labelledby="approach-title">
@@ -87,17 +77,41 @@
     </section>
 
     <section class="section shell contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-intro"><p class="eyebrow"><span class="dash" aria-hidden="true"></span> Бриф проекта</p><h2 id="contact-title">Что создадим<br>вместе<span class="period">?</span></h2><p>Опишите идею. Получится текст, который можно скопировать и отправить исполнителю.</p></div>
-      <form class="brief" id="brief" hidden>
+      <div class="contact-intro"><p class="eyebrow"><span class="dash" aria-hidden="true"></span> Бриф проекта</p><h2 id="contact-title">Что создадим<br>вместе<span class="period">?</span></h2><p>Расскажите о проекте и оставьте контакт для ответа. Готовую заявку можно скопировать или открыть в Telegram.</p></div>
+      <form class="brief" id="brief" data-telegram-username="" hidden>
         <label for="kind">Тип проекта</label>
         <select id="kind" name="kind"><option>Лендинг</option><option>Портфолио</option><option>Сайт компании</option><option>Другой проект</option></select>
         <label for="idea">Что нужно сделать?</label>
         <textarea id="idea" name="idea" rows="3" maxlength="600" placeholder="Например, запустить сайт кофейни с меню и адресом" required></textarea>
+        <div class="brief-row">
+          <div class="brief-field">
+            <label for="budget">Бюджет <small>по желанию</small></label>
+            <input id="budget" name="budget" type="text" maxlength="60" placeholder="До 50 000 ₽">
+          </div>
+          <div class="brief-field">
+            <label for="timeline">Желаемые сроки <small>по желанию</small></label>
+            <input id="timeline" name="timeline" type="text" maxlength="60" placeholder="Например, за 3 недели">
+          </div>
+        </div>
+        <div class="brief-row">
+          <div class="brief-field">
+            <label for="customer-name">Ваше имя</label>
+            <input id="customer-name" name="customerName" type="text" autocomplete="name" maxlength="70" pattern=".*\S.*" required>
+          </div>
+          <div class="brief-field">
+            <label for="customer-contact">Контакт для ответа</label>
+            <input id="customer-contact" name="customerContact" type="text" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="@username, почта или телефон" pattern=".*\S.*" required>
+          </div>
+        </div>
         <button class="button button-primary" type="submit">Подготовить бриф</button>
         <div class="brief-result" id="brief-result" hidden>
           <label for="brief-text">Готовый бриф</label>
-          <textarea id="brief-text" rows="5" readonly></textarea>
-          <button class="button button-ghost" id="copy-brief" type="button">Скопировать текст</button>
+          <textarea id="brief-text" rows="8" readonly></textarea>
+          <div class="brief-actions">
+            <a class="button button-primary" id="telegram-brief" target="_blank" rel="noopener noreferrer" aria-describedby="telegram-hint">Отправить заявку в Telegram</a>
+            <button class="button button-ghost" id="copy-brief" type="button">Скопировать текст</button>
+          </div>
+          <p class="telegram-hint" id="telegram-hint"></p>
           <p id="copy-status" role="status"></p>
         </div>
       </form>
@@ -109,11 +123,15 @@
   <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-title">
     <div class="case-inner">
       <form method="dialog"><button class="case-close" aria-label="Закрыть кейс" autofocus>×</button></form>
-      <img id="case-image" alt="">
       <div class="case-body">
-        <p class="eyebrow"><span class="dash" aria-hidden="true"></span> Концепт</p>
-        <h2 id="case-title"></h2>
-        <div class="case-details"><div><h3>Задача</h3><p id="case-task"></p></div><div><h3>Решение</h3><p id="case-solution"></p></div></div>
+        <p class="eyebrow"><span class="dash" aria-hidden="true"></span> Проект для портфолио</p>
+        <h2 id="case-title">СЛОЙ</h2>
+        <div class="case-details">
+          <div><h3>Для посетителей</h3><p>Можно посмотреть мастер-классы, отфильтровать расписание по дате и забронировать свободное место.</p></div>
+          <div><h3>Для студии</h3><p>Администратор входит по паролю, добавляет сеансы и управляет бронями. После отмены место возвращается в расписание.</p></div>
+        </div>
+        <p class="case-tech">React, TypeScript, Cloudflare Workers и D1</p>
+        <a class="button button-primary case-preview" id="case-preview" href="http://127.0.0.1:5188/" target="_blank" rel="noopener" hidden>Открыть локальное демо</a>
       </div>
     </div>
   </dialog>
