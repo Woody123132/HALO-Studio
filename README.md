@@ -1,2 +1,2 @@
-# Portfolio
-My personal portfolio websites
+# HALO Studio
+My personal portfolio website for costumers.
